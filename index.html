@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPath Playground - Práctica de XPath</title>
+    <meta name="description" content="Una herramienta interactiva para aprender y practicar expresiones XPath con retroalimentación visual al instante.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <h1>XPath Playground</h1>
+                <p>Aprende y domina XPath de forma interactiva.</p>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="btn-icon" aria-label="Cambiar tema">
+                    <!-- Icon is injected via JS -->
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="panel xml-panel">
+                <div class="panel-header">
+                    <h2>Documento XML</h2>
+                    <select id="xml-examples" class="select-modern" aria-label="Ejemplos XML">
+                        <option value="patrimonio">Patrimonio Canario (Actividad 1)</option>
+                        <option value="lexico">Léxico Canario (Actividad 2)</option>
+                        <option value="bookstore">Librería</option>
+                        <option value="catalog">Catálogo de CD</option>
+                        <option value="breakfast">Menú de Desayuno</option>
+                    </select>
+                </div>
+                <div class="editor-container">
+                    <textarea id="xml-input" spellcheck="false" aria-label="Editor de XML"></textarea>
+                </div>
+            </div>
+
+            <div class="panel query-panel">
+                <div class="panel-header">
+                    <h2>Práctica Guiada y Consulta</h2>
+                </div>
+                
+                <div class="exercises-container">
+                    <select id="exercise-select" class="select-modern full-width" aria-label="Selecciona un ejercicio">
+                        <option value="">-- Modo Libre: Escribe tu propia consulta --</option>
+                    </select>
+                    
+                    <div id="exercise-details" class="exercise-details hidden">
+                        <div class="exercise-header-flex">
+                            <p id="exercise-text" class="exercise-text"></p>
+                            <span id="exercise-status" class="badge hidden"></span>
+                        </div>
+                        <div class="exercise-actions">
+                            <button id="show-solution-btn" class="btn-text">Ver posible solución</button>
+                            <button id="next-exercise-btn" class="btn-primary btn-small hidden">Siguiente Nivel ➔</button>
+                        </div>
+                        <div id="exercise-solution" class="solution-box hidden"></div>
+                    </div>
+                </div>
+
+                <div class="query-container border-top">
+                    <div class="input-group-vertical">
+                        <div class="input-field-wrapper">
+                            <span class="input-prefix">XPath:</span>
+                            <input type="text" id="xpath-input" placeholder="//book[price<30]/title" autocomplete="off" aria-label="Input de XPath">
+                        </div>
+                        <button id="evaluate-btn" class="btn-primary btn-block">Evaluar consulta</button>
+                    </div>
+                    <div class="examples-list">
+                        <!-- Botones de ejemplo inyectados vía JS -->
+                    </div>
+                </div>
+
+                <div class="panel-header mt-4">
+                    <h2>Resultado</h2>
+                    <span id="result-count" class="badge">0 nodos</span>
+                </div>
+                <div class="result-container">
+                    <pre id="result-output">Ingresa una consulta XPath para ver los resultados aquí.</pre>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>Creado para la práctica de Lenguaje de Marcas.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
